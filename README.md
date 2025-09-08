@@ -1,3 +1,39 @@
+## Custom Running App — FastAPI MVP Backend
+
+This is a minimal FastAPI backend scaffolding the MVP described in the specification. It provides stubbed logic for onboarding, run test processing, route retrieval, run finish, and weekly gamification.
+
+### Features
+- POST /onboarding/profile — save profile and return a weekly plan + run-test invite
+- POST /run-test/schedule — schedule the 6-minute test
+- POST /run-test/finish — compute zones, base pace, and hill tolerance (TS)
+- GET /routes — return 2–3 routes (Plano/Equilíbrio/Subida) with "why this route"
+- POST /runs/finish — save RPE/safety and return simple plan adjustment suggestion
+- GET /gamification/weekly — compute weekly consistency points and missions
+
+All persistence is in-memory for the MVP.
+
+### Quickstart
+1) Create venv (optional) and install deps
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+2) Run the server
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+3) Open API docs
+```bash
+xdg-open http://localhost:8000/docs || open http://localhost:8000/docs || true
+```
+
+### Notes
+- Routing, risk, and GAP are simplified. Replace stubs in `app/services/` with real implementations.
+- Replace in-memory stores in `app/deps.py` with a database (e.g., Postgres + PostGIS) when ready.
+- All models are Pydantic v2. Adjust as needed.
+
 # Nova Rede Golem - Light Bounty #1
 ## Compile VIM On Single Golem Node
 *Sua missão é construir um VIM binário dentro de uma imagem rodando no topo da Rede Golem e depois rodar na sua máquina nativa.*
